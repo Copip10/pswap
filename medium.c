@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   medium.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 10:59:31 by antmacha          #+#    #+#             */
-/*   Updated: 2026/11/28 10:02:28 by antmacha         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   medium.c                                          :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 10:59:31 by leode-fr         #+#    #+#              */
+/*   Updated: 2026/11/30 14:44:12 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	ft_sqrt(int nb)
 	return (i);
 }
 
-static int	find_index_max_pos(t_element * lst)
+static int	find_index_max_pos(t_element *lst)
 {
 	int	max;
 	int	pos;
@@ -35,9 +35,9 @@ static int	find_index_max_pos(t_element * lst)
 	max = lst->index;
 	while (lst != NULL)
 	{
-		if (lst->i_number > max)
+		if (lst->index > max)
 		{
-			max = lst->i_number;
+			max = lst->index;
 			pos = i;
 		}
 		lst = lst->next;
@@ -46,11 +46,11 @@ static int	find_index_max_pos(t_element * lst)
 	return (pos);
 }
 
-static void	fill_index(t_element * *a)
+static void	fill_index(t_element **a)
 {
-	t_element * curr;
-	t_element * checking;
-	int	index;
+	t_element	*curr;
+	t_element	*checking;
+	int			index;
 
 	curr = *a;
 	while (curr)
@@ -61,14 +61,14 @@ static void	fill_index(t_element * *a)
 		{
 			if (curr->i_number > checking->i_number)
 				index++;
-			curr->index = index;
 			checking = checking->next;
 		}
+		curr->index = index;
 		curr = curr->next;
 	}
 }
 
-static void	fill_list_a(t_element * *a, t_element * *b)
+static void	fill_list_a(t_element **a, t_element **b)
 {
 	int	pos;
 
@@ -81,7 +81,7 @@ static void	fill_list_a(t_element * *a, t_element * *b)
 				rb(b, 1);
 				pos--;
 			}
-		else if (pos > lst_size(*b) / 2)
+		else
 			while (pos < lst_size(*b))
 			{
 				rrb(b, 1);
@@ -91,7 +91,7 @@ static void	fill_list_a(t_element * *a, t_element * *b)
 	}
 }
 
-void	chunk_based_sort(t_element * *a, t_element * *b)
+void	chunk_based_sort(t_element **a, t_element **b)
 {
 	int	chunk;
 	int	sqrt;

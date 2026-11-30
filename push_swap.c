@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 13:56:00 by antmacha          #+#    #+#             */
-/*   Updated: 2026/11/28 17:57:24 by antmacha         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 13:56:00 by leode-fr         #+#    #+#              */
+/*   Updated: 2026/11/30 14:44:13 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	start_resolve(t_element * *chain_a, t_element * *chain_b, int func_complex)
+int	start_resolve(t_element **chain_a, t_element **chain_b, int func_complex)
 {
 	double	disorder_nbr;
 
@@ -51,6 +51,7 @@ int	main(int argc, char **argv)
 	}
 	if (is_good_order(lst_top_a) != 1)
 		start_resolve(&lst_top_a, &lst_top_b, func_complex);
+	// chunk_based_sort(&lst_top_a, &lst_top_b);
 	free_list(&lst_top_a);
 	free_list(&lst_top_b);
 	return (0);

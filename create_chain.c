@@ -1,21 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   create_chain.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 15:47:05 by antmacha          #+#    #+#             */
-/*   Updated: 2026/11/28 11:12:38 by antmacha         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   create_chain.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/23 15:47:05 by leode-fr         #+#    #+#              */
+/*   Updated: 2026/11/30 14:44:00 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	check_double(t_element * *chain)
+int	check_double(t_element **chain)
 {
-	t_element * current;
-	t_element * previus;
+	t_element	*current;
+	t_element	*previus;
+
 	current = *chain;
 	while (current)
 	{
@@ -31,9 +32,10 @@ int	check_double(t_element * *chain)
 	return (1);
 }
 
-int	f_add_node(t_element * *chain, t_element * *node)
+int	f_add_node(t_element **chain, t_element **node)
 {
-	t_element * iterate;
+	t_element	*iterate;
+
 	iterate = (*chain);
 	while (iterate->next != NULL)
 		iterate = iterate->next;
@@ -41,11 +43,14 @@ int	f_add_node(t_element * *chain, t_element * *node)
 	return (1);
 }
 
-int	start_fill(long number, t_element * *chain, int (*func)(t_element * *, t_element * *))
+int	start_fill(long number, t_element **chain, int (*func)(t_element * *, t_element * *))
 {
-	t_element * tmp;
+	t_element	*tmp;
+
 	number = (int) number;
 	tmp = f_start_node(number, 1);
+	if (tmp == NULL)
+		return (0);
 	if (*chain == NULL)
 		*chain = tmp;
 	else
@@ -62,7 +67,7 @@ int	is_it_int(char **str)
 	{
 		if (check_arg(str[i]) == 0)
 		{
-			if (ft_atoi(str[i]) > 2147483647 || ft_atoi(str[i]) < -2147483648)
+			if (ft_atoi(str[i]) == 2147483649)
 				return (0);
 		}
 		i++;
@@ -70,7 +75,7 @@ int	is_it_int(char **str)
 	return (1);
 }
 
-int	split_and_fill(char **av, t_element * *chain)
+int	split_and_fill(char **av, t_element **chain)
 {
 	int		j;
 	int		i;

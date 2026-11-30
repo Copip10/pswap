@@ -1,21 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   chain_functions_a.c                                :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 14:16:35 by antmacha          #+#    #+#             */
-/*   Updated: 2026/11/28 10:02:53 by antmacha         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   chain_functions_a.c                               :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 14:16:35 by leode-fr         #+#    #+#              */
+/*   Updated: 2026/11/30 14:43:40 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sa(t_element * *node_top, int print)
+void	sa(t_element **node_top, int print)
 {
-	t_element * first;
-	t_element * second;
+	t_element	*first;
+	t_element	*second;
+
 	if (node_top == NULL || *node_top == NULL || (*node_top)->next == NULL)
 		return ;
 	first = *node_top;
@@ -30,9 +31,10 @@ void	sa(t_element * *node_top, int print)
 	}
 }
 
-void	pa(t_element * *node_top_a, t_element * *node_top_b)
+void	pa(t_element **node_top_a, t_element **node_top_b)
 {
-	t_element * tmp;
+	t_element	*tmp;
+
 	if (*node_top_b == NULL)
 		return ;
 	tmp = *node_top_b;
@@ -43,10 +45,11 @@ void	pa(t_element * *node_top_a, t_element * *node_top_b)
 	operation_amount()[3]++;
 }
 
-void	ra(t_element * *node_top_a, int print)
+void	ra(t_element **node_top_a, int print)
 {
-	t_element * first;
-	t_element * iterate;
+	t_element	*first;
+	t_element	*iterate;
+
 	if (*node_top_a == NULL || (*node_top_a)->next == NULL)
 		return ;
 	first = (*node_top_a);
@@ -63,10 +66,11 @@ void	ra(t_element * *node_top_a, int print)
 	}
 }
 
-void	rra(t_element * *node_top_a, int print)
+void	rra(t_element **node_top_a, int print)
 {
-	t_element * tmp;
-	t_element * iterate;
+	t_element	*tmp;
+	t_element	*iterate;
+
 	if (*node_top_a == NULL || (*node_top_a)->next == NULL)
 		return ;
 	tmp = *node_top_a;

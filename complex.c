@@ -1,72 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   complex.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 14:39:30 by antmacha          #+#    #+#             */
-/*   Updated: 2026/11/28 10:12:07 by antmacha         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   complex.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/26 14:39:30 by leode-fr         #+#    #+#              */
+/*   Updated: 2026/11/30 14:43:59 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-/*
-int	*com_create_tab(void)
-{
-int	*tab;
-int	i;
 
-i = 0;
-tab = malloc(sizeof(int) * 11);
-while (i < 11)
+void	com_fill_index(t_element **chain)
 {
-tab[i] = 0;
-i++;
-}
-tab[i] = '\0';
-return (tab);
-}
+	t_element	*iterate;
+	int			to_stock;
+	t_element	*curr;
 
-int	com_recover_digit(int full_number, int digit_index)
-{
-int	i;
-
-if (full_number < power(10, digit_index))
-return (0);
-else
-i = 0;
-while (i < digit_index)
-{
-full_number = full_number / 10;
-i++;
-}
-return (full_number % 10);
-}
-
-int	*com_recover_values(t_element * *chain, int *tab, int digit_index)
-{
-t_element * iterate;
-iterate = *chain;
-int	i;
-
-i = 0;
-while (iterate && iterate->next)
-{
-tab[i] = com_recover_digit(iterate->i_number, digit_index);
-i++;
-iterate = iterate->next;
-}
-return (tab);
-}
-*/
-
-void	com_fill_index(t_element * *chain)
-{
-	t_element * iterate;
-	int	to_stock;
-
-	t_element * curr;
 	iterate = *chain;
 	curr = iterate;
 	while (curr)
@@ -89,7 +40,7 @@ int	com_get_bit(int index, int bit)
 	return ((index >> bit) & 1);
 }
 
-void	com_sort(t_element * *a, t_element * *b, int size, int bit)
+void	com_sort(t_element **a, t_element **b, int size, int bit)
 {
 	int	count;
 
@@ -119,7 +70,7 @@ int	com_maxbits(int size)
 	return (i);
 }
 
-void	com_start_complex(t_element * *chain_a, t_element * *chain_b)
+void	com_start_complex(t_element **chain_a, t_element **chain_b)
 {
 	int	size;
 	int	max_bits;

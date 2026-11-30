@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   input_checker.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 12:03:12 by antmacha          #+#    #+#             */
-/*   Updated: 2026/11/28 17:53:37 by antmacha         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   input_checker.c                                   :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/24 12:03:12 by leode-fr         #+#    #+#              */
+/*   Updated: 2026/11/30 14:44:11 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_good_order(t_element * chain_a)
+int	is_good_order(t_element *chain_a)
 {
 	while (chain_a != NULL && chain_a->next != NULL)
 	{
@@ -32,39 +32,53 @@ int	check_arg(char *argv)
 	return (0);
 }
 
-int	which_arg(char *argv)
+int	which_arg(char **argv)
 {
-	if (ft_strstr(argv, "--simple") != NULL)
-		return (1);
-	if (ft_strstr(argv, "--medium") != NULL)
-		return (2);
-	if (ft_strstr(argv, "--complex") != NULL)
-		return (3);
-	if (ft_strstr(argv, "--adaptive") != NULL)
-		return (4);
-	if (ft_strstr(argv, "--bench") != NULL)
-		return (5);
-	return (0);
+	int	i;
+	int	func_complexity;
+	int	bench;
+
+	bench = 0;
+	func_complexity = 0;
+	i = 0;
+	while (argv && argv[i])
+	{
+		if (ft_strstr(argv[i], "--simple") != NULL)
+			func_complexity = 1;
+		if (ft_strstr(argv[i], "--medium") != NULL)
+			func_complexity = 2;
+		if (ft_strstr(argv[i], "--complex") != NULL)
+			func_complexity = 3;
+		if (ft_strstr(argv[i], "--adaptive") != NULL)
+			func_complexity = 4;
+		if (ft_strstr(argv[i], "--bench") != NULL)
+			bench = 10;
+		i++;
+	}
+	return (func_complexity + bench);
 }
 
 int	read_arg(char **argv)
 {
-	int	i;
-	int	func_complexity;
-	int	bench_indicator;
-	int	check_val;
+	int		i;
+	int		func_complexity;
+	int		bench_indicator;
+	int		check_val;
+	char	**str_mult_val;
 
 	check_val = 0;
 	bench_indicator = 0;
 	func_complexity = 4;
-	i = 0;
+	i = 1;
 	while (argv[i])
 	{
-		check_val = which_arg(argv[i]);
-		if (check_val == 5)
+		str_mult_val = ft_split(argv[i], ' ');
+		check_val = which_arg(str_mult_val);
+		if (check_val >= 10)
 			bench_indicator = 10;
-		else if (check_val != 0)
-			func_complexity = check_val;
+		if (check_val != 0 && check_val != 10)
+			func_complexity = check_val % 10;
+		free_split(str_mult_val);
 		i++;
 	}
 	return (bench_indicator + func_complexity);

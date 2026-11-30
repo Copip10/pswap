@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_bench.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 16:11:37 by antmacha          #+#    #+#             */
-/*   Updated: 2026/11/28 17:57:28 by antmacha         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   ft_bench.c                                        :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/28 16:11:37 by leode-fr         #+#    #+#              */
+/*   Updated: 2026/11/30 14:44:07 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@ int	check_func_complex(double dis_ratio, int func_complex)
 	return (func_complex - 1);
 }
 
-double	f_disorder(t_element * *chain_a)
+double	f_disorder(t_element **chain_a)
 {
-	t_element * iterate_i;
-	t_element * iterate_j;
-	double	mistakes;
-	double	pairs;
+	t_element	*iterate_i;
+	t_element	*iterate_j;
+	double		mistakes;
+	double		pairs;
 
 	iterate_i = *chain_a;
 	mistakes = 0;
@@ -50,15 +50,18 @@ double	f_disorder(t_element * *chain_a)
 
 void	f_bench(double disorder, int func_complex)
 {
+	write(2, "[bench] disorder: ", 18);
 	ft_putdouble(disorder, 2);
 	write(2, "\n", 1);
+	write(2, "[bench] strategy: ", 18);
 	if (func_complex % 10 == 1)
-		ft_putstr("Simple : max/min O(n^2)", 2);
+		ft_putstr("Simple / max/min O(n^2)", 2);
 	else if (func_complex % 10 == 2)
-		ft_putstr("Medium : chunk sort O(n*(n^0.5))", 2);
+		ft_putstr("Medium / chunk sort O(n*(n^0.5))", 2);
 	else
-		ft_putstr("Complex : radix O(n log n)", 2);
+		ft_putstr("Complex / radix O(n log n)", 2);
 	write(2, "\n", 1);
+	write(2, "[bench] ", 8);
 	ft_putstr("totals_ops : ", 2);
 	ft_putnbr(total_ops(), 2);
 	write(2, "\n", 1);
