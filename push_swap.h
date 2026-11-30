@@ -1,19 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/26 14:32:32 by leode-fr         #+#    #+#              */
-/*   Updated: 2026/11/30 14:44:15 by leode-fr        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 14:32:32 by antmacha          #+#    #+#             */
+/*   Updated: 2026/11/30 16:02:43 by antmacha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -72,7 +71,8 @@ void		com_start_complex(t_element **chain_a, t_element **chain_b);
 
 int			check_func_complex(double dis_ratio, int func_complex);
 double		f_disorder(t_element **chain_a);
-void		f_bench(double disorder, int func_complex);
+void		f_bench(double disorder, int func_complex, int adaptive);
+void		print_strategy(int func_complex, int adaptive);
 int			*operation_amount(void);
 int			total_ops(void);
 

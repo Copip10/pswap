@@ -48,21 +48,16 @@ double	f_disorder(t_element **chain_a)
 	return (mistakes / pairs);
 }
 
-void	f_bench(double disorder, int func_complex)
+void	f_bench(double disorder, int func_complex, int adaptive)
 {
 	write(2, "[bench] disorder: ", 18);
 	ft_putdouble(disorder, 2);
 	write(2, "\n", 1);
 	write(2, "[bench] strategy: ", 18);
-	if (func_complex % 10 == 1)
-		ft_putstr("Simple / max/min O(n^2)", 2);
-	else if (func_complex % 10 == 2)
-		ft_putstr("Medium / chunk sort O(n*(n^0.5))", 2);
-	else
-		ft_putstr("Complex / radix O(n log n)", 2);
+	print_strategy(func_complex, adaptive);
 	write(2, "\n", 1);
 	write(2, "[bench] ", 8);
-	ft_putstr("totals_ops : ", 2);
+	ft_putstr("total_ops: ", 2);
 	ft_putnbr(total_ops(), 2);
 	write(2, "\n", 1);
 	print_ops();

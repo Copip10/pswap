@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   create_chain.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/23 15:47:05 by leode-fr         #+#    #+#              */
-/*   Updated: 2026/11/30 14:44:00 by leode-fr        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   create_chain.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: antmacha <antmacha@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/23 15:47:05 by antmacha          #+#    #+#             */
+/*   Updated: 2026/11/30 16:01:16 by antmacha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ int	start_fill(long number, t_element **chain,
 {
 	t_element	*tmp;
 
-	number = (int) number;
 	tmp = f_start_node(number, 1);
 	if (tmp == NULL)
 		return (0);

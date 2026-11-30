@@ -21,12 +21,30 @@ static void	print_range(int i, int end)
 	while (i < end)
 	{
 		ft_putstr(names[i], 2);
-		ft_putstr(" : ", 2);
+		ft_putstr(": ", 2);
 		ft_putnbr(operation_amount()[i], 2);
 		write(2, " ", 1);
 		i++;
 	}
 	write(2, "\n", 1);
+}
+
+void	print_strategy(int func_complex, int adaptive)
+{
+	if (adaptive)
+		ft_putstr("Adaptive / ", 2);
+	else if (func_complex % 10 == 1)
+		ft_putstr("Simple / ", 2);
+	else if (func_complex % 10 == 2)
+		ft_putstr("Medium / ", 2);
+	else
+		ft_putstr("Complex / ", 2);
+	if (func_complex % 10 == 1)
+		ft_putstr("O(n^2)", 2);
+	else if (func_complex % 10 == 2)
+		ft_putstr("O(n*sqrt(n))", 2);
+	else
+		ft_putstr("O(n log n)", 2);
 }
 
 void	print_ops(void)
