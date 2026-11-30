@@ -74,6 +74,8 @@ int	read_arg(char **argv)
 	while (argv[i])
 	{
 		str_mult_val = ft_split(argv[i], ' ');
+		if (str_mult_val == NULL)
+			return (-1);
 		check_val = which_arg(str_mult_val);
 		if (check_val >= 10)
 			bench_indicator = 10;

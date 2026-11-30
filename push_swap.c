@@ -47,6 +47,8 @@ int	main(int argc, char **argv)
 	if (argc < 2)
 		return (0);
 	func_complex = read_arg(argv);
+	if (func_complex == -1)
+		return (write(2, "Error\n", 6), 1);
 	i = split_and_fill(argv, &lst_top_a);
 	if (i != 1)
 	{

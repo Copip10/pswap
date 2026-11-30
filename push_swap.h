@@ -47,6 +47,7 @@ long		ft_atoi(char *str);
 void		ft_putnbr(int n, int fd);
 void		ft_putstr(char *str, int fds);
 void		ft_putdouble(double n, int fd);
+int			is_it_int(char **str);
 
 void		sa(t_element **node_top, int print);
 void		pa(t_element **node_top_a, t_element **node_top_b);

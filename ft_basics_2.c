@@ -48,3 +48,20 @@ void	ft_putdouble(double n, int fd)
 	ft_putnbr(digit % 100, fd);
 	write(fd, "%", 1);
 }
+
+int	is_it_int(char **str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (check_arg(str[i]) == 0)
+		{
+			if (ft_atoi(str[i]) == 2147483649)
+				return (0);
+		}
+		i++;
+	}
+	return (1);
+}

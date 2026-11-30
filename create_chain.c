@@ -58,19 +58,15 @@ int	start_fill(long number, t_element **chain,
 	return (1);
 }
 
-int	is_it_int(char **str)
+int	check_start_fill(char **str_mult_val, t_element **chain, int i)
 {
-	int	i;
-
-	i = 0;
-	while (str[i])
+	if (check_arg(str_mult_val[i]) == 0)
 	{
-		if (check_arg(str[i]) == 0)
+		if (start_fill(ft_atoi(str_mult_val[i]), chain, f_add_node) == 0)
 		{
-			if (ft_atoi(str[i]) == 2147483649)
-				return (0);
+			free_split(str_mult_val);
+			return (0);
 		}
-		i++;
 	}
 	return (1);
 }
@@ -91,8 +87,8 @@ int	split_and_fill(char **av, t_element **chain)
 			return (free_split(str_mult_val), 0);
 		while (str_mult_val[i])
 		{
-			if (check_arg(str_mult_val[i]) == 0)
-				start_fill(ft_atoi(str_mult_val[i]), chain, f_add_node);
+			if (check_start_fill(str_mult_val, chain, i) == 0)
+				return (0);
 			i++;
 		}
 		j++;
