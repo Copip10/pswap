@@ -6,7 +6,7 @@
 /*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 10:59:31 by leode-fr         #+#    #+#              */
-/*   Updated: 2026/11/30 14:44:12 by leode-fr        ###   ########.fr        */
+/*   Updated: 2026/11/30 14:53:10 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,17 +76,21 @@ static void	fill_list_a(t_element **a, t_element **b)
 	{
 		pos = find_index_max_pos(*b);
 		if (pos <= lst_size(*b) / 2)
+		{
 			while (pos > 0)
 			{
 				rb(b, 1);
 				pos--;
 			}
+		}
 		else
+		{
 			while (pos < lst_size(*b))
 			{
 				rrb(b, 1);
 				pos++;
 			}
+		}
 		pa(a, b);
 	}
 }

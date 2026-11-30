@@ -6,7 +6,7 @@
 /*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/28 10:40:49 by leode-fr         #+#    #+#              */
-/*   Updated: 2026/11/30 14:44:04 by leode-fr        ###   ########.fr        */
+/*   Updated: 2026/11/30 15:09:36 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	ft_putdouble(double n, int fd)
 {
 	int	digit;
 
-	digit = n * 10000 + 0.0000001;
+	digit = n * 10000 + 0.5;
 	ft_putnbr(digit / 100, fd);
 	write(fd, ".", 1);
 	if (digit % 100 < 10)

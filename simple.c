@@ -6,7 +6,7 @@
 /*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/24 16:02:06 by leode-fr         #+#    #+#              */
-/*   Updated: 2026/11/30 14:44:17 by leode-fr        ###   ########.fr        */
+/*   Updated: 2026/11/30 14:52:29 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,24 +50,26 @@ static int	find_min_pos(t_element *lst)
 void	extrac_min(t_element **a, t_element **b)
 {
 	int	pos;
-	int	size;
 
 	while (*a)
 	{
-		size = lst_size(*a);
 		pos = find_min_pos(*a);
-		if (pos <= size / 2)
+		if (pos <= lst_size(*a) / 2)
+		{
 			while (pos > 0)
 			{
 				ra(a, 1);
 				pos--;
 			}
+		}
 		else
-			while (pos < size)
+		{
+			while (pos < lst_size(*a))
 			{
 				rra(a, 1);
 				pos++;
 			}
+		}
 		pb(a, b);
 	}
 	while (*b)

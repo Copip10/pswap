@@ -6,7 +6,7 @@
 /*   By: leode-fr <leode-fr@student.42nice.fr>     #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/26 14:34:15 by leode-fr         #+#    #+#              */
-/*   Updated: 2026/11/30 14:43:44 by leode-fr        ###   ########.fr        */
+/*   Updated: 2026/11/30 14:54:32 by leode-fr        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,9 @@
 
 void	ss(t_element **node_top_a, t_element **node_top_b)
 {
-	if (node_top_a == NULL || node_top_b == NULL || *node_top_a == NULL || *node_top_b == NULL || (*node_top_a)->next == NULL || (*node_top_b)->next == NULL)
+	if (node_top_a == NULL || node_top_b == NULL
+		|| *node_top_a == NULL || *node_top_b == NULL
+		|| (*node_top_a)->next == NULL || (*node_top_b)->next == NULL)
 		return ;
 	sa(node_top_a, 0);
 	sb(node_top_b, 0);

@@ -51,7 +51,6 @@ int	main(int argc, char **argv)
 	}
 	if (is_good_order(lst_top_a) != 1)
 		start_resolve(&lst_top_a, &lst_top_b, func_complex);
-	// chunk_based_sort(&lst_top_a, &lst_top_b);
 	free_list(&lst_top_a);
 	free_list(&lst_top_b);
 	return (0);

@@ -26,9 +26,10 @@ int	is_good_order(t_element *chain_a)
 int	check_arg(char *argv)
 {
 	if (ft_strcmp(argv, "--simple") == 0 || ft_strcmp(argv, "--medium") == 0
-			|| ft_strcmp(argv, "--complex") == 0 || ft_strcmp(argv, "--adaptive") == 0
-	|| ft_strcmp(argv, "--bench") == 0)
-	return (1);
+		|| ft_strcmp(argv, "--complex") == 0
+		|| ft_strcmp(argv, "--adaptive") == 0
+		|| ft_strcmp(argv, "--bench") == 0)
+		return (1);
 	return (0);
 }
 

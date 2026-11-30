@@ -43,7 +43,8 @@ int	f_add_node(t_element **chain, t_element **node)
 	return (1);
 }
 
-int	start_fill(long number, t_element **chain, int (*func)(t_element * *, t_element * *))
+int	start_fill(long number, t_element **chain,
+		int (*func)(t_element **, t_element **))
 {
 	t_element	*tmp;
 
