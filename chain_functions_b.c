@@ -26,7 +26,7 @@ void	sb(t_element **node_top, int print)
 	*node_top = second;
 	if (print == 1)
 	{
-		write(1, "sb\n", 3);
+		print_op("sb\n");
 		operation_amount()[1]++;
 	}
 }
@@ -41,7 +41,7 @@ void	pb(t_element **node_top_a, t_element **node_top_b)
 	*node_top_a = (*node_top_a)->next;
 	tmp->next = *node_top_b;
 	*node_top_b = tmp;
-	write(1, "pb\n", 3);
+	print_op("pb\n");
 	operation_amount()[4]++;
 }
 
@@ -61,7 +61,7 @@ void	rb(t_element **node_top_b, int print)
 	iterate->next = first;
 	if (print == 1)
 	{
-		write(1, "rb\n", 3);
+		print_op("rb\n");
 		operation_amount()[6]++;
 	}
 }
@@ -82,7 +82,7 @@ void	rrb(t_element **node_top_b, int print)
 	(*node_top_b)->next = tmp;
 	if (print == 1)
 	{
-		write(1, "rrb\n", 4);
+		print_op("rrb\n");
 		operation_amount()[9]++;
 	}
 }

@@ -52,3 +52,8 @@ void	print_ops(void)
 	print_range(0, 11 / 2);
 	print_range(11 / 2, 11);
 }
+
+void	print_op(char *op)
+{
+	ft_putstr(op, 1);
+}

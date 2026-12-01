@@ -26,7 +26,7 @@ void	sa(t_element **node_top, int print)
 	*node_top = second;
 	if (print == 1)
 	{
-		write(1, "sa\n", 3);
+		print_op("sa\n");
 		operation_amount()[0]++;
 	}
 }
@@ -41,7 +41,7 @@ void	pa(t_element **node_top_a, t_element **node_top_b)
 	*node_top_b = (*node_top_b)->next;
 	tmp->next = *node_top_a;
 	*node_top_a = tmp;
-	write(1, "pa\n", 3);
+	print_op("pa\n");
 	operation_amount()[3]++;
 }
 
@@ -61,7 +61,7 @@ void	ra(t_element **node_top_a, int print)
 	iterate->next = first;
 	if (print == 1)
 	{
-		write(1, "ra\n", 3);
+		print_op("ra\n");
 		operation_amount()[5]++;
 	}
 }
@@ -82,7 +82,7 @@ void	rra(t_element **node_top_a, int print)
 	(*node_top_a)->next = tmp;
 	if (print == 1)
 	{
-		write(1, "rra\n", 4);
+		print_op("rra\n");
 		operation_amount()[8]++;
 	}
 }

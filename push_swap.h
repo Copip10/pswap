@@ -78,6 +78,7 @@ int			*operation_amount(void);
 int			total_ops(void);
 
 void		print_ops(void);
+void		print_op(char *op);
 
 void		free_split(char **str);
 void		free_list(t_element **lst);
